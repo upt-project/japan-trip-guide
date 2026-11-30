@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japan Trip Guide For Beginners - One-Day City Guides to Japan</title>
-<meta name="description" content="One-day travel guides to Japanese cities, written in Japan by a Japanese writer. The route, transport and costs are already decided for you: Hiroshima, Kyoto, Tokyo and Osaka in one day each.">
+<meta name="description" content="One-day travel guides to Japanese cities, written in Japan by a Japanese writer. The route, transport and costs are already decided for you: Hiroshima, Kyoto, Tokyo, Osaka and Fukuoka in one day each.">
 <link rel="canonical" href="https://upt-project.github.io/japan-trip-guide/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -26,6 +26,7 @@
 <a href="kyoto.html">Kyoto</a>
 <a href="tokyo.html">Tokyo</a>
 <a href="osaka.html">Osaka</a>
+<a href="fukuoka.html">Fukuoka</a>
 </div>
 <div class="nav-group">
 <p class="nav-head">Japan know-how</p>
@@ -78,6 +79,13 @@
 <p><a href="osaka.html">See the Osaka day plan</a></p>
 </div>
 <div class="card">
+<img class="card-photo" src="https://images.pexels.com/photos/39396658/pexels-photo-39396658.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="The Fukuoka skyline and Fukuoka Tower across the water" loading="lazy">
+<span class="tag soon">FROM 7 JANUARY 2027</span>
+<h3><a href="fukuoka.html">Fukuoka in One Day</a></h3>
+<p>Hakata's old-town temples in the morning, ShinShin ramen, Ohori Park, Fukuoka Tower at sunset and a Nakasu yatai night - &yen;2,940 for the day, &yen;3,810 to &yen;3,970 with lunch.</p>
+<p><a href="fukuoka.html">See the Fukuoka day plan</a></p>
+</div>
+<div class="card">
 <span class="tag">BUNDLE - $32 (SAVE $16)</span>
 <h3><a href="https://buy.stripe.com/28EcN689rbuc76n8dHgMw05">All Four City Guides - PDF Bundle</a></h3>
 <p>Hiroshima &amp; Miyajima, Kyoto, Tokyo and Osaka, each planned hour by hour. Bought separately the four PDFs cost $48; the bundle is $32, and the PDFs are yours to keep.</p>
@@ -89,7 +97,7 @@
 <h2>Guides on the map</h2>
 <p class="map-status" id="jp-status" aria-live="polite">Coloured prefectures have a one-day guide - tap one to open it. A new city is added every month.</p>
 <div id="jp-map"></div>
-<p class="small">Vermilion = guide available now. Gold = Fukuoka, publishing 7 January 2027.</p>
+<p class="small">Coloured prefectures have a guide page - tap one to open it. Fukuoka's full guide publishes on Substack on 7 January 2027.</p>
 </section>
 
 <h2>Why Japan rewards a plan</h2>
@@ -238,7 +246,7 @@ Japan Trip Guide For Beginners - one-day city guides to Japan. Full guides live 
   var status = document.getElementById('jp-status');
   if (!el || !status || typeof jpmap === 'undefined') { return; }
   var DEFAULT_TEXT = status.textContent;
-  var LINKS = {13: 'tokyo.html', 26: 'kyoto.html', 27: 'osaka.html', 34: 'hiroshima.html'};
+  var LINKS = {13: 'tokyo.html', 26: 'kyoto.html', 27: 'osaka.html', 34: 'hiroshima.html', 40: 'fukuoka.html'};
   var w = Math.min(el.clientWidth || 720, 720);
   new jpmap.japanMap(el, {
     width: w,
@@ -251,17 +259,15 @@ Japan Trip Guide For Beginners - one-day city guides to Japan. Full guides live 
       {code: 26, color: '#b03a2e'},
       {code: 27, color: '#b03a2e'},
       {code: 34, color: '#b03a2e'},
-      {code: 40, color: '#c9962e'}
+      {code: 40, color: '#b03a2e'}
     ],
     onHover: function(data){
       if (LINKS[data.code]) { status.textContent = data.name + ' - guide available. Tap to open it.'; }
-      else if (data.code === 40) { status.textContent = 'Fukuoka - the one-day guide publishes on 7 January 2027.'; }
       else { status.textContent = data.name + ' - no guide yet.'; }
     },
     onHoverOut: function(){ status.textContent = DEFAULT_TEXT; },
     onSelect: function(data){
       if (LINKS[data.code]) { window.location.href = LINKS[data.code]; }
-      else if (data.code === 40) { status.textContent = 'Fukuoka - the one-day guide publishes on 7 January 2027. Until then, Osaka is the newest guide.'; }
       else { status.textContent = data.name + ' has no guide yet - a new city is added every month.'; }
     }
   });
