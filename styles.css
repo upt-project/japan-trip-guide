@@ -11,9 +11,19 @@ header.site .wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;alig
 .brand span{color:var(--gold)}
 .nav-toggle{position:absolute;opacity:0;pointer-events:none}
 .nav-btn{margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:10px 6px}
-.nav-btn span{display:block;width:26px;height:3px;background:#fff;border-radius:2px}
-nav.main{display:none;flex-basis:100%;flex-wrap:wrap;gap:14px 44px;font-family:Verdana,Geneva,sans-serif;font-size:14px;border-top:1px solid rgba(255,255,255,.25);padding:12px 0 4px;margin-top:4px}
+.nav-btn span{display:block;width:26px;height:3px;background:#fff;border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.nav-toggle:checked~.nav-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-toggle:checked~.nav-btn span:nth-child(2){opacity:0}
+.nav-toggle:checked~.nav-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.nav-toggle:focus-visible~.nav-btn{outline:2px solid var(--gold);outline-offset:2px}
+nav.main{display:none;flex-basis:100%;flex-wrap:wrap;gap:14px 44px;font-family:Verdana,Geneva,sans-serif;font-size:14px;border-top:1px solid rgba(255,255,255,.25);padding:12px 0 4px;margin-top:4px;max-height:calc(100vh - 90px);overflow-y:auto}
 .nav-toggle:checked~nav.main{display:flex}
+@media (min-width:900px){
+.nav-btn{display:none}
+nav.main{display:flex;max-height:none;overflow:visible;gap:8px 44px}
+.nav-group{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 16px;min-width:0}
+.nav-head{margin:0 4px 0 0}
+}
 .nav-group{display:flex;flex-direction:column;gap:7px;min-width:170px}
 .nav-head{margin:0 0 3px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
 nav.main a{color:#dfe6ee;text-decoration:none}
