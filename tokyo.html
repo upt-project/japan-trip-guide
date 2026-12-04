@@ -33,33 +33,56 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html">Japan Trip Guide <span>For Beginners</span></a>
-<input class="nav-toggle" type="checkbox" id="nav-toggle">
-<label class="nav-btn" for="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></label>
-<nav class="main">
-<div class="nav-group">
-<p class="nav-head">City guides</p>
-<a href="hiroshima.html">Hiroshima &amp; Miyajima</a>
-<a href="kyoto.html">Kyoto</a>
-<a href="tokyo.html">Tokyo</a>
-<a href="osaka.html">Osaka</a>
-<a href="fukuoka.html">Fukuoka</a>
-</div>
-<div class="nav-group">
-<p class="nav-head">Japan know-how</p>
-<a href="7-day-itinerary.html">7-Day Itinerary</a>
-<a href="jr-pass.html">JR Pass Break-Even</a>
-<a href="izakaya-bill-decoder.html">Izakaya Bill Decoder</a>
-<a href="coin-lockers.html">Coin Lockers</a>
-<a href="cash-and-atms.html">Cash and ATMs</a>
-<a href="train-stations.html">Train Stations</a>
-<a href="ordering-food.html">Ordering Food</a>
-</div>
-<div class="nav-group">
+<button class="nav-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<div class="nav-scrim" aria-hidden="true"></div>
+<nav class="main" id="primary-nav" aria-label="Primary">
+<ul class="nav-list">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item has-drop">
+<button class="nav-link nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Destinations<span class="nav-caret" aria-hidden="true"></span></button>
+<ul class="nav-drop">
+<li><a href="hiroshima.html">Hiroshima &amp; Miyajima</a></li>
+<li><a href="kyoto.html">Kyoto</a></li>
+<li><a href="tokyo.html">Tokyo</a></li>
+<li><a href="osaka.html">Osaka</a></li>
+<li><a href="fukuoka.html">Fukuoka</a></li>
+</ul>
+</li>
+<li class="nav-item has-drop">
+<button class="nav-link nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Travel Guides<span class="nav-caret" aria-hidden="true"></span></button>
+<ul class="nav-drop">
+<li><a href="7-day-itinerary.html">7-Day Golden Route Itinerary</a></li>
+<li><a href="jr-pass.html">JR Pass Break-Even Guide</a></li>
+<li><a href="shinkansen.html">Booking the Shinkansen</a></li>
+<li><a href="esim-and-wifi.html">eSIM &amp; Pocket Wi-Fi</a></li>
+<li><a href="japan-travel-cost.html">Japan Travel Cost</a></li>
+<li><a href="visit-japan-web.html">Visit Japan Web</a></li>
+</ul>
+</li>
+<li class="nav-item has-drop">
+<button class="nav-link nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true">Travel Tips<span class="nav-caret" aria-hidden="true"></span></button>
+<ul class="nav-drop">
+<li><a href="izakaya-bill-decoder.html">Izakaya Bill Decoder</a></li>
+<li><a href="coin-lockers.html">Coin Lockers &amp; Luggage</a></li>
+<li><a href="cash-and-atms.html">Cash &amp; ATMs</a></li>
+<li><a href="train-stations.html">Train Stations</a></li>
+<li><a href="ordering-food.html">Ordering Food</a></li>
+<li><a href="teamlab-tickets.html">teamLab Tickets</a></li>
+<li><a href="usj-tickets.html">USJ Tickets</a></li>
+<li><a href="asakusa-experiences.html">Asakusa Experiences</a></li>
+<li><a href="miyajima-day-trip.html">Miyajima Day Trip</a></li>
+</ul>
+</li>
+<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="complete-collection.html#faq">FAQ</a></li>
+</ul>
+<a class="nav-shop" href="https://payhip.com/JapanTripGuideForBeginners">Shop</a>
+<div class="nav-secondary">
 <p class="nav-head">Shop &amp; services</p>
 <a href="complete-collection.html">Complete Collection - $49</a>
 <a href="consultation.html">Itinerary Review - $80</a>
+<a href="https://japantripguideforbeginners.substack.com">Substack - subscribe</a>
 </div>
-<a class="nav-sub" href="https://japantripguideforbeginners.substack.com">Substack - subscribe</a>
 </nav>
 </div></header>
 
@@ -104,8 +127,6 @@
 <footer class="site"><div class="wrap">
 Japan Trip Guide For Beginners - one-day city guides to Japan. Full guides live on <a href="https://japantripguideforbeginners.substack.com">Substack</a>. Prices and hours change; always check the official links in each guide before you travel.
 </div></footer>
-<script>
-(function(){var t=document.getElementById('nav-toggle'),b=document.querySelector('.nav-btn');if(!t||!b)return;function sync(){b.setAttribute('aria-expanded',t.checked?'true':'false');b.setAttribute('aria-label',t.checked?'Close menu':'Open menu');}t.addEventListener('change',sync);sync();document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.checked){t.checked=false;sync();}});document.addEventListener('click',function(e){if(t.checked&&!e.target.closest('header.site')){t.checked=false;sync();}});})();
-</script>
+<script src="nav.js" defer></script>
 </body>
 </html>

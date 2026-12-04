@@ -5,30 +5,68 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65}
 a{color:var(--vermillion)}
-header.site{background:var(--navy);color:#fff;padding:14px 20px}
-header.site .wrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
-.brand{font-size:20px;font-weight:bold;color:#fff;text-decoration:none;letter-spacing:.2px}
+/* ===== Site header & primary navigation ===== */
+header.site{position:sticky;top:0;z-index:200;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(10,22,38,.28)}
+header.site .wrap{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:10px 26px;min-height:62px}
+.brand{font-size:20px;font-weight:bold;color:#fff;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
 .brand span{color:var(--gold)}
-.nav-toggle{position:absolute;opacity:0;pointer-events:none}
-.nav-btn{margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:10px 6px}
+.brand:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+/* Hamburger (mobile) */
+.nav-btn{margin-left:auto;position:relative;z-index:230;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;background:none;border:0;border-radius:8px;cursor:pointer}
 .nav-btn span{display:block;width:26px;height:3px;background:#fff;border-radius:2px;transition:transform .25s ease,opacity .2s ease}
-.nav-toggle:checked~.nav-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.nav-toggle:checked~.nav-btn span:nth-child(2){opacity:0}
-.nav-toggle:checked~.nav-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.nav-toggle:focus-visible~.nav-btn{outline:2px solid var(--gold);outline-offset:2px}
-nav.main{display:none;flex-basis:100%;flex-wrap:wrap;gap:14px 44px;font-family:Verdana,Geneva,sans-serif;font-size:14px;border-top:1px solid rgba(255,255,255,.25);padding:12px 0 4px;margin-top:4px;max-height:calc(100vh - 90px);overflow-y:auto}
-.nav-toggle:checked~nav.main{display:flex}
-@media (min-width:900px){
+.nav-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.nav-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Scrim behind the mobile drawer */
+.nav-scrim{position:fixed;inset:0;background:rgba(10,20,35,.52);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:190}
+body.nav-open{overflow:hidden}
+body.nav-open .nav-scrim{opacity:1;pointer-events:auto}
+/* Nav container: slide-out drawer on mobile */
+nav.main{position:fixed;top:0;right:0;z-index:210;width:min(86vw,340px);height:100dvh;background:var(--navy);box-shadow:-18px 0 44px rgba(10,22,38,.35);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;overflow-y:auto;padding:74px 22px 26px;font-family:Verdana,Geneva,sans-serif}
+body.nav-open nav.main{transform:none}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;width:100%}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:44px;padding:11px 10px;background:none;border:0;border-radius:8px;cursor:pointer;color:#e8edf3;font-family:Verdana,Geneva,sans-serif;font-size:15px;text-align:left;text-decoration:none;transition:background .15s ease,color .15s ease}
+a.nav-link{justify-content:flex-start}
+.nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav-caret{flex:none;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.has-drop.open .nav-caret{transform:rotate(225deg) translateY(-2px)}
+/* Dropdown panel: accordion inside the drawer */
+.nav-drop{list-style:none;margin:0;padding:0 0 6px 14px;display:none}
+.has-drop.open .nav-drop{display:block}
+.nav-drop a{display:flex;align-items:center;min-height:44px;padding:9px 10px;border-radius:8px;color:#dfe6ee;font-size:14px;text-decoration:none;transition:background .15s ease,color .15s ease}
+.nav-drop a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-drop a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Shop button */
+.nav-shop{order:-1;display:block;text-align:center;background:var(--gold);color:var(--navy);font-family:Verdana,Geneva,sans-serif;font-size:15px;font-weight:bold;text-decoration:none;padding:13px 22px;border-radius:999px;margin-bottom:16px;transition:background .15s ease}
+.nav-shop:hover{background:#dbaf4a;color:var(--navy)}
+.nav-shop:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Secondary group (drawer only) */
+.nav-secondary{width:100%;margin-top:18px;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.nav-head{margin:0 0 4px;padding:0 10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.nav-secondary a{display:flex;align-items:center;min-height:44px;padding:9px 10px;border-radius:8px;color:#dfe6ee;font-size:14px;text-decoration:none}
+.nav-secondary a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-secondary a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Anchor targets clear the sticky header */
+#destinations,#tips,#about{scroll-margin-top:84px}
+/* ===== Desktop bar (NAV_BP: measured fit width - keep in sync with nav.js) ===== */
+@media (min-width:1100px){
 .nav-btn{display:none}
-nav.main{display:flex;max-height:none;overflow:visible;gap:8px 44px}
-.nav-group{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 16px;min-width:0}
-.nav-head{margin:0 4px 0 0}
+.nav-scrim{display:none}
+nav.main{position:static;width:auto;height:auto;background:transparent;box-shadow:none;transform:none;flex-direction:row;align-items:center;gap:8px 14px;overflow:visible;padding:0;margin-left:auto}
+.nav-list{flex-direction:row;align-items:center;gap:2px;width:auto}
+.nav-link{width:auto;min-height:0;padding:10px 12px;font-size:14px;white-space:nowrap}
+.nav-caret{margin-left:2px}
+.nav-shop{order:0;margin:0 0 0 10px;padding:10px 24px;font-size:14px}
+.nav-secondary{display:none}
+/* Dropdown panel: floating card */
+.nav-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,6px);min-width:238px;background:#fff;border-radius:10px;box-shadow:0 18px 44px rgba(10,22,38,.30);padding:8px;display:block;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:220}
+.has-drop.open .nav-drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-drop a{min-height:0;padding:9px 12px;color:var(--navy);white-space:nowrap}
+.nav-drop a:hover{background:#f4efe3;color:var(--navy)}
 }
-.nav-group{display:flex;flex-direction:column;gap:7px;min-width:170px}
-.nav-head{margin:0 0 3px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
-nav.main a{color:#dfe6ee;text-decoration:none}
-nav.main a:hover{color:#fff;text-decoration:underline}
-.nav-sub{flex-basis:100%;border-top:1px solid rgba(255,255,255,.25);padding-top:10px}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .hero{padding:44px 0 8px;text-align:left}
 .hero h1{font-size:34px;line-height:1.25;margin:0 0 12px;color:var(--navy)}
