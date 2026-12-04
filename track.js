@@ -4,6 +4,9 @@
 // Diagnostic mode: append ?ga_debug=1 to any page URL and that page's events
 // are sent with debug_mode, so they appear in GA4 DebugView. Normal visitors
 // are unaffected.
+if (location.search.indexOf('ga_debug=1') > -1 && typeof gtag === 'function') {
+  gtag('config', 'G-9BP8M7MGV9', { debug_mode: true });
+}
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[data-track]');
   if (!a || typeof gtag !== 'function') return;
