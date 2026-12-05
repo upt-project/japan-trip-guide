@@ -14,6 +14,7 @@ document.addEventListener('click', function (e) {
   var debug = location.search.indexOf('ga_debug=1') > -1;
   function send(name, params) {
     params.link_url = a.href;
+    params.transport_type = 'beacon';
     if (debug) params.debug_mode = true;
     gtag('event', name, params);
   }
