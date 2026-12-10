@@ -177,3 +177,22 @@ ul.tight li{margin:4px 0}
 }
 
 /* STEP 6 (2026-12-11): template + nav applied site-wide. */
+
+/* --- gapfix 2026-12-11: covers, callouts, CTA priority --- */
+img{height:auto}
+.product-card{overflow:hidden}
+.pc-cover{float:left;width:128px;margin:4px 22px 14px 0;text-align:center}
+.pc-cover img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 20px rgba(22,40,63,.18)}
+.pc-cover-note{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}
+.pc-cover a{text-decoration:none}
+.product-card .pc-btn{box-shadow:0 6px 16px rgba(176,58,46,.28)}
+.callout .co-label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:#7a6428}
+.callout.tip{background:#eef2ec;border-left-color:var(--sage)}
+.callout.tip .co-label{color:#43513f}
+.callout.important{background:#faf0ee;border-left-color:var(--vermillion)}
+.callout.important .co-label{color:var(--vermillion)}
+.callout.money{background:#f7f2e6;border-left-color:var(--gold)}
+.callout.before{background:#eef1f6;border-left-color:var(--navy)}
+.callout.before .co-label{color:var(--navy)}
+.next-steps a{color:var(--navy);font-weight:600}
+@media (max-width:560px){.pc-cover{width:104px;margin:2px 16px 10px 0}}

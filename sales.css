@@ -163,3 +163,9 @@ body.sl{margin:0;background:var(--s-bg);color:var(--s-ink);font-family:var(--s-s
   .sl-probs,.sl-bens,.sl-who{grid-template-columns:1fr;}
   .sl-head-cta{display:none;}
 }
+
+/* --- gapfix 2026-12-11: cover trio --- */
+.sl-covers{display:flex;gap:14px;margin:22px 0 4px}
+.sl-covers a{display:block;width:104px;text-decoration:none}
+.sl-covers img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.sl-covers span{display:block;font-size:11px;margin-top:6px;opacity:.85;line-height:1.4}

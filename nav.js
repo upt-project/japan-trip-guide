@@ -124,3 +124,10 @@
   if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onBreakpointChange);
   else if (mqDesktop.addListener) mqDesktop.addListener(onBreakpointChange);
 })();
+
+/* Table of contents: collapsed on mobile, expanded on wider screens. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(min-width: 769px)').matches) return;
+  var tocs = document.querySelectorAll('details.toc');
+  for (var i = 0; i < tocs.length; i++) tocs[i].open = true;
+})();
