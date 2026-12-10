@@ -69,7 +69,7 @@ nav.main{position:static;width:auto;height:auto;background:transparent;box-shado
 .nav-shop{order:0;margin:0 0 0 10px;padding:10px 24px;font-size:14px}
 .nav-secondary{display:none}
 /* Dropdown panel: floating card */
-.nav-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,6px);min-width:238px;background:#fff;border-radius:10px;box-shadow:0 18px 44px rgba(10,22,38,.30);padding:8px;display:block;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:220}
+.nav-drop{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,6px);min-width:238px;max-height:calc(100dvh - 96px);overflow-y:auto;background:#fff;border-radius:10px;box-shadow:0 18px 44px rgba(10,22,38,.30);padding:8px;display:block;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:220}
 .has-drop.open .nav-drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .nav-drop a{min-height:0;padding:9px 12px;color:var(--navy);white-space:nowrap}
 .nav-drop a:hover{background:#f4efe3;color:var(--navy)}
