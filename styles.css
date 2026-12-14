@@ -196,3 +196,13 @@ img{height:auto}
 .callout.before .co-label{color:var(--navy)}
 .next-steps a{color:var(--navy);font-weight:600}
 @media (max-width:560px){.pc-cover{width:104px;margin:2px 16px 10px 0}}
+/* Back navigation + breadcrumbs (2026-12-14) */
+.backnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 4px}
+.backnav .back-link,.backnav .go-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--sans)}
+.backnav .back-link:hover,.backnav .go-back:hover{border-color:var(--gold);color:var(--vermillion)}
+.backnav .go-back{background:transparent;border-color:transparent;color:var(--muted)}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:13.5px;color:var(--muted);margin:10px 0 6px}
+.breadcrumb a{color:var(--muted);text-decoration:none;padding:6px 2px}
+.breadcrumb a:hover{color:var(--vermillion);text-decoration:underline}
+.breadcrumb .sep{color:var(--gold)}
+.breadcrumb [aria-current]{color:var(--navy);font-weight:600}
