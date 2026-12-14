@@ -26,3 +26,25 @@ document.addEventListener('click', function (e) {
   if (a.dataset.track === 'subscribe') send('subscribe_click', {
     placement: a.dataset.placement, page: page });
 });
+
+// Funnel measurement (2026-12-14): top -> category -> article -> product/Substack.
+// Sends funnel_click with a step parameter; existing cta_click / affiliate_click /
+// subscribe_click events above are unchanged.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href]');
+  if (!a || typeof gtag !== 'function') return;
+  var page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+  var cats = ['destinations','trip-planning','transportation','money-payments','food-culture','connectivity-booking'];
+  var debug = location.search.indexOf('ga_debug=1') > -1;
+  var step = null, dest = '';
+  try { dest = new URL(a.href).pathname.split('/').pop().replace('.html',''); } catch (err) {}
+  if (page === 'index' && cats.indexOf(dest) > -1) step = 'top_to_category';
+  else if (cats.indexOf(page) > -1 && dest && cats.indexOf(dest) === -1 && dest !== 'index' && a.href.indexOf(location.host) > -1) step = 'category_to_article';
+  else if (a.href.indexOf('payhip.com') > -1 || a.href.indexOf('buy.stripe.com') > -1) step = 'article_to_product';
+  else if (a.href.indexOf('substack.com') > -1) step = 'to_substack';
+  if (!step) return;
+  var params = { step: step, page: page, destination: dest || a.href,
+    link_url: a.href, transport_type: 'beacon' };
+  if (debug) params.debug_mode = true;
+  gtag('event', 'funnel_click', params);
+});
