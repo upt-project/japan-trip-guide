@@ -64,3 +64,10 @@
 .sub-band p{max-width:640px}
 .sub-band a{color:#ffd98a}
 @media (max-width:640px){.top-hero-in{padding:44px 20px 40px}.hub-hero{padding-top:28px}}
+
+/* 100-point pass 2026-12-14 */
+a:focus-visible,button:focus-visible{outline:2px solid #B03A2E;outline-offset:2px}
+img{max-width:100%;height:auto}
+.cat-hero{margin:0 0 28px}
+.cat-hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+body{overflow-x:hidden}
